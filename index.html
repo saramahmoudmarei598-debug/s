@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techora - Products</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         SHOP HERO
+    ========================= -->
+
+    <section class="shop-hero">
+        <div class="shop-hero-overlay">
+            <div class="shop-hero-content">
+                <span class="shop-hero-subtitle">TECHORA STORE</span>
+                <h1>Discover Our Products</h1>
+                <p>Find the latest technology products for your lifestyle.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         PRODUCTS SECTION
+    ========================= -->
+
+    <section class="products-section">
+
+        <div class="products-header">
+            <div>
+                <h2>Give all you need</h2>
+                <p>Discover our latest technology products</p>
+            </div>
+
+            <button class="view-all-btn" type="button"
+                onclick="document.querySelector('#productsGrid').scrollIntoView({behavior:'smooth'})">
+                View all products
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+
+        <div class="products-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="products-sidebar">
+
+                <h3 class="sidebar-title">Category</h3>
+
+                <div class="category-list">
+
+                    <button class="category-button active"
+                        data-filter="all" type="button">
+                        All products
+                        <span class="category-count" data-count="all">23</span>
+                    </button>
+
+                    <button class="category-button"
+                        data-filter="watches" type="button">
+                        Watches
+                        <span class="category-count" data-count="watches">5</span>
+                    </button>
+
+                    <button class="category-button"
+                        data-filter="audio" type="button">
+                        Audio
+                        <span class="category-count" data-count="audio">9</span>
+                    </button>
+
+                    <button class="category-button"
+                        data-filter="phones" type="button">
+                        Phones
+                        <span class="category-count" data-count="phones">3</span>
+                    </button>
+
+                    <button class="category-button"
+                        data-filter="cameras" type="button">
+                        Cameras
+                        <span class="category-count" data-count="cameras">2</span>
+                    </button>
+
+                    <button class="category-button"
+                        data-filter="accessories" type="button">
+                        Accessories
+                        <span class="category-count" data-count="accessories">4</span>
+                    </button>
+
+                </div>
+
+
+                <!-- PRICE FILTER -->
+                <div class="price-filter">
+
+                    <h4>Max price</h4>
+
+                    <div class="price-values">
+                        <span>$0</span>
+                        <span id="maxPriceValue">$900</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        class="price-range"
+                        id="maxPrice"
+                        min="0"
+                        max="900"
+                        value="900"
+                        step="10"
+                    >
+
+                </div>
+
+            </aside>
+
+
+            <!-- PRODUCTS CONTENT -->
+            <main class="products-content">
+
+                <div class="products-toolbar">
+
+                    <p class="products-result" id="productsResult">
+                        Showing 23 products
+                    </p>
+
+                    <div class="products-toolbar-actions">
+
+                        <div class="product-search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="productSearch"
+                                class="product-search"
+                                placeholder="Search products..."
+                            >
+                        </div>
+
+                        <select class="sort-select" id="sortProducts">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCTS GRID -->
+                <div class="products-grid" id="productsGrid"></div>
+
+
+                <!-- EMPTY MESSAGE -->
+                <div class="no-products" id="noProducts">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>No products found</h3>
+                    <p>Try changing your search or filters.</p>
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MAIN FOOTER
+    ========================= -->
+
+    <footer class="main-footer">
+
+        <div class="footer-container">
+
+            <!-- COMPANY -->
+            <div class="footer-brand">
+
+                <h2 class="footer-logo">TECHORA</h2>
+
+                <p>
+                    Smart gadgets for everyday life.
+                    Discover technology that makes
+                    your life easier and better.
+                </p>
+
+            </div>
+
+
+            <!-- SHOP -->
+            <div class="footer-column">
+
+                <h3>Shop</h3>
+
+                <ul>
+                    <li><a href="#">Watches</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Phones</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+
+            </div>
+
+
+            <!-- PAGES -->
+            <div class="footer-column">
+
+                <h3>Pages</h3>
+
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Checkout</a></li>
+                </ul>
+
+            </div>
+
+
+            <!-- SUPPORT -->
+            <div class="footer-column">
+
+                <h3>Support</h3>
+
+                <ul>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2026 Techora. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // PRODUCTS DATA
+            const productsData = [
+
+                {
+                    name: "Pulse Ultra Smartwatch",
+                    category: "watches",
+                    categoryName: "Watches",
+                    price: 199,
+                    featured: 1,
+                    rating: "4.9 (1.4k reviews)",
+                    badge: "New",
+                    image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=700"
+                },
+
+                {
+                    name: "Pulse Active Band",
+                    category: "watches",
+                    categoryName: "Watches",
+                    price: 149,
+                    featured: 2,
+                    rating: "4.7 (980 reviews)",
+                    image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=700"
+                },
+
+                {
+                    name: "Pulse Sport Edition",
+                    category: "watches",
+                    categoryName: "Watches",
+                    price: 129,
+                    featured: 3,
+                    rating: "4.6 (640 reviews)",
+                    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+                },
+
+                {
+                    name: "Aura Minimal Watch",
+                    category: "watches",
+                    categoryName: "Watches",
+                    price: 119,
+                    featured: 4,
+                    rating: "4.5 (420 reviews)",
+                    badge: "New",
+                    image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700"
+                },
+
+                {
+                    name: "Pulse Rugged",
+                    category: "watches",
+                    categoryName: "Watches",
+                    price: 169,
+                    featured: 5,
+                    rating: "4.8 (760 reviews)",
+                    image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700"
+                },
+
+                {
+                    name: "Studio Pro Headphones",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 89,
+                    featured: 6,
+                    rating: "4.7 (1.1k reviews)",
+                    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
+                },
+
+                {
+                    name: "Silence ANC Max",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 249,
+                    featured: 7,
+                    rating: "4.9 (2.3k reviews)",
+                    badge: "Popular",
+                    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=700"
+                },
+
+                {
+                    name: "Buds Air Pro",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 129,
+                    featured: 8,
+                    rating: "4.8 (2.0k reviews)",
+                    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=700"
+                },
+
+                {
+                    name: "Boom Portable Speaker",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 79,
+                    featured: 9,
+                    rating: "4.7 (1.5k reviews)",
+                    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700"
+                },
+
+                {
+                    name: "Soundcore Mini Buds",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 59,
+                    featured: 10,
+                    rating: "4.6 (530 reviews)",
+                    image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700"
+                },
+
+                {
+                    name: "Bass Wireless Headphones",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 109,
+                    featured: 11,
+                    rating: "4.7 (810 reviews)",
+                    image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=700"
+                },
+
+                {
+                    name: "JBL Go Speaker",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 49,
+                    featured: 12,
+                    rating: "4.5 (390 reviews)",
+                    image: "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=700"
+                },
+
+                {
+                    name: "Air Beats Earbuds",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 69,
+                    featured: 13,
+                    rating: "4.6 (670 reviews)",
+                    image: "https://images.unsplash.com/photo-1600086827875-a63b01f1335c?w=700"
+                },
+
+                {
+                    name: "Party Sound Speaker",
+                    category: "audio",
+                    categoryName: "Audio",
+                    price: 179,
+                    featured: 14,
+                    rating: "4.8 (920 reviews)",
+                    image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=700"
+                },
+
+                {
+                    name: "Nova Ultra 5G",
+                    category: "phones",
+                    categoryName: "Phones",
+                    price: 899,
+                    featured: 15,
+                    rating: "4.8 (1.2k reviews)",
+                    badge: "New",
+                    image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700"
+                },
+
+                {
+                    name: "Nova Pro Smartphone",
+                    category: "phones",
+                    categoryName: "Phones",
+                    price: 699,
+                    featured: 16,
+                    rating: "4.7 (850 reviews)",
+                    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700"
+                },
+
+                {
+                    name: "Nova Lite Phone",
+                    category: "phones",
+                    categoryName: "Phones",
+                    price: 399,
+                    featured: 17,
+                    rating: "4.5 (610 reviews)",
+                    image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=700"
+                },
+
+                {
+                    name: "Vision Mirrorless Camera",
+                    category: "cameras",
+                    categoryName: "Cameras",
+                    price: 549,
+                    featured: 18,
+                    rating: "4.9 (480 reviews)",
+                    badge: "Popular",
+                    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700"
+                },
+
+                {
+                    name: "Capture Pro Camera",
+                    category: "cameras",
+                    categoryName: "Cameras",
+                    price: 429,
+                    featured: 19,
+                    rating: "4.7 (350 reviews)",
+                    image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=700"
+                },
+
+                {
+                    name: "Retro Mechanical Keyboard",
+                    category: "accessories",
+                    categoryName: "Accessories",
+                    price: 89,
+                    featured: 20,
+                    rating: "4.8 (830 reviews)",
+                    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700"
+                },
+
+                {
+                    name: "Wireless Charging Pad",
+                    category: "accessories",
+                    categoryName: "Accessories",
+                    price: 39,
+                    featured: 21,
+                    rating: "4.5 (420 reviews)",
+                    image: "https://images.pexels.com/photos/4526407/pexels-photo-4526407.jpeg"
+                },
+
+                {
+                    name: "Premium Laptop Stand",
+                    category: "accessories",
+                    categoryName: "Accessories",
+                    price: 59,
+                    featured: 22,
+                    rating: "4.6 (310 reviews)",
+                    badge: "New",
+                    image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=700"
+                },
+
+                {
+                    name: "Smart Travel Power Bank",
+                    category: "accessories",
+                    categoryName: "Accessories",
+                    price: 69,
+                    featured: 23,
+                    rating: "4.7 (560 reviews)",
+                    image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=700"
+                }
+
+            ];
+
+
+            // ELEMENTS
+            const productsGrid = document.getElementById("productsGrid");
+            const categoryButtons = document.querySelectorAll(".category-button");
+            const searchInput = document.getElementById("productSearch");
+            const maxPriceInput = document.getElementById("maxPrice");
+            const maxPriceValue = document.getElementById("maxPriceValue");
+            const sortSelect = document.getElementById("sortProducts");
+            const resultText = document.getElementById("productsResult");
+            const noProducts = document.getElementById("noProducts");
+
+
+            // FILTER VALUES
+            let selectedCategory = "all";
+            let searchTerm = "";
+            let selectedMaxPrice = Number(maxPriceInput.value);
+            let selectedSort = "featured";
+
+
+            // CREATE PRODUCT CARD
+            function createProductCard(product, index) {
+
+                const card = document.createElement("article");
+
+                card.className = "product-card";
+                card.style.animationDelay = `${index * 50}ms`;
+
+                card.dataset.name = product.name.toLowerCase();
+                card.dataset.category = product.category;
+                card.dataset.price = product.price;
+                card.dataset.featured = product.featured;
+
+                card.innerHTML = `
+
+                    <div class="product-image-wrapper">
+
+                        ${product.badge
+                            ? `<span class="product-badge">${product.badge}</span>`
+                            : ""
+                        }
+
+                        <span class="product-category">
+                            ${product.categoryName}
+                        </span>
+
+                        <img
+                            class="product-image"
+                            src="${product.image}"
+                            alt="${product.name}"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/f1f1f1/777?text=Product+Image';"
+                        >
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3 class="product-name">
+                            ${product.name}
+                        </h3>
+
+                        <div class="product-meta">
+
+                            <span class="product-rating">
+                                <i class="fa-solid fa-star"></i>
+                                ${product.rating}
+                            </span>
+
+                            <span class="product-price">
+                                $${product.price}
+                            </span>
+
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="product-btn add-cart-btn" type="button">
+                                Add to Cart
+                            </button>
+
+                            <button class="product-btn view-product-btn" type="button">
+                                View
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                return card;
+            }
+
+
+            // UPDATE CATEGORY COUNTS
+            function updateCategoryCounts() {
+
+                const categories = [
+                    "all",
+                    "watches",
+                    "audio",
+                    "phones",
+                    "cameras",
+                    "accessories"
+                ];
+
+                categories.forEach(category => {
+
+                    const count = category === "all"
+                        ? productsData.length
+                        : productsData.filter(product =>
+                            product.category === category
+                        ).length;
+
+                    const countElement = document.querySelector(
+                        `[data-count="${category}"]`
+                    );
+
+                    if (countElement) {
+                        countElement.textContent = count;
+                    }
+
+                });
+
+            }
+
+
+            // FILTER AND SORT PRODUCTS
+            function filterProducts() {
+
+                let visibleProducts = productsData.filter(product => {
+
+                    const matchesCategory =
+                        selectedCategory === "all" ||
+                        product.category === selectedCategory;
+
+                    const matchesSearch =
+                        product.name.toLowerCase().includes(searchTerm);
+
+                    const matchesPrice =
+                        product.price <= selectedMaxPrice;
+
+                    return matchesCategory && matchesSearch && matchesPrice;
+
+                });
+
+
+                // SORT
+                if (selectedSort === "low") {
+
+                    visibleProducts.sort((a, b) => a.price - b.price);
+
+                } else if (selectedSort === "high") {
+
+                    visibleProducts.sort((a, b) => b.price - a.price);
+
+                } else if (selectedSort === "name") {
+
+                    visibleProducts.sort((a, b) =>
+                        a.name.localeCompare(b.name)
+                    );
+
+                } else {
+
+                    visibleProducts.sort((a, b) =>
+                        a.featured - b.featured
+                    );
+
+                }
+
+
+                // DISPLAY PRODUCTS
+                productsGrid.innerHTML = "";
+
+                visibleProducts.forEach((product, index) => {
+                    productsGrid.appendChild(createProductCard(product, index));
+                });
+
+
+                // RESULT COUNT
+                resultText.textContent =
+                    `Showing ${visibleProducts.length} products`;
+
+
+                // EMPTY MESSAGE
+                noProducts.classList.toggle(
+                    "show",
+                    visibleProducts.length === 0
+                );
+
+            }
+
+
+            // CATEGORY FILTER
+            categoryButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    categoryButtons.forEach(item => {
+                        item.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+
+                    selectedCategory = button.dataset.filter;
+
+                    filterProducts();
+
+                });
+
+            });
+
+
+            // SEARCH
+            searchInput.addEventListener("input", function () {
+
+                searchTerm = searchInput.value.trim().toLowerCase();
+
+                filterProducts();
+
+            });
+
+
+            // MAX PRICE
+            maxPriceInput.addEventListener("input", function () {
+
+                selectedMaxPrice = Number(maxPriceInput.value);
+
+                maxPriceValue.textContent = `$${selectedMaxPrice}`;
+
+                filterProducts();
+
+            });
+
+
+            // SORT
+            sortSelect.addEventListener("change", function () {
+
+                selectedSort = sortSelect.value;
+
+                filterProducts();
+
+            });
+
+
+            // PRODUCT BUTTONS
+            productsGrid.addEventListener("click", function (event) {
+
+                const addButton = event.target.closest(".add-cart-btn");
+                const viewButton = event.target.closest(".view-product-btn");
+
+                if (addButton) {
+
+                    addButton.textContent = "Added!";
+                    addButton.classList.add("added");
+
+                    setTimeout(() => {
+                        addButton.textContent = "Add to Cart";
+                        addButton.classList.remove("added");
+                    }, 1500);
+
+                }
+
+                if (viewButton) {
+
+                    const productName = viewButton
+                        .closest(".product-card")
+                        .querySelector(".product-name")
+                        .textContent.trim();
+
+                    alert(`You selected: ${productName}`);
+
+                }
+
+            });
+
+
+            // INITIALIZE
+            updateCategoryCounts();
+            filterProducts();
+
+        });
+
+    </script>
+
+</body>
+</html>
